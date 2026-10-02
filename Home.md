@@ -1,0 +1,57 @@
+# TRACE — GT7 Telemetry Suite
+
+**Telemetry Racing Analytics & Comparative Engine** — a free, open-source live dashboard, lap analyst and race analyst for Gran Turismo 7 on PS4/PS5.
+
+- Website: https://gt7trace.netlify.app
+- Setup guide: https://gt7trace.netlify.app/setup
+- Issues: https://github.com/ransh2014/gt7telemtrace/issues
+- License: MIT
+
+## Install
+
+| Platform | Command / download |
+|---|---|
+| Windows (winget) | `winget install ransh2014.TRACE` |
+| Windows (Scoop) | `scoop bucket add gt7telem https://github.com/ransh2014/scoop-gt7telem` then `scoop install gt7telem/gt7telem` |
+| Windows (Chocolatey) | `choco install gt7telem` |
+| macOS, Apple Silicon (Homebrew) | `brew tap ransh2014/gt7telem` then `brew install --cask gt7telem` |
+| Any OS (Python 3.10+) | `pip install gt7tracetelem` |
+| Direct download | `gt7telem-windows.zip`, `gt7telem-macos.zip`, `gt7telem-linux.zip` or `gt7telem-source.zip` from the website or the latest [release](https://github.com/ransh2014/gt7telemtrace/releases/latest) |
+
+Package-manager releases go through a review step, so a new version can take a little while to show up there. The direct downloads are always the latest build.
+
+## Quick start
+
+1. Launch TRACE. A menu opens with three tools: **Live Dashboard**, **Lap Analyst** and **Race Analyst**.
+2. Make sure your PC and your PS4/PS5 are on the **same network**.
+3. In the Live Dashboard, enter your console's IP address (or use **Auto-Detect**), then start a session in GT7.
+4. Record laps, then open them in Lap Analyst (17 chart groups, A/B lap compare, replay) or Race Analyst.
+
+TRACE sends a heartbeat to the console on **UDP port 33739** and receives telemetry on **UDP port 33740**. If nothing shows up, allow UDP 33740 through your firewall.
+
+## Where your data lives
+
+- Laps: `~/TRACE/laps`
+- Settings: `~/.gt7telem`
+- Run the Windows `.exe` or Linux binary from a folder you can write to and it stays portable instead, keeping laps and `settings.json` next to it.
+
+## Troubleshooting
+
+- **Windows SmartScreen warning:** click *More info* then *Run anyway*. `TRACE.exe` isn't code-signed yet.
+- **macOS "unidentified developer":** right-click `TRACE.app`, choose *Open*, then *Open* again. Still refused? Run `xattr -cr /Applications/TRACE.app` once. The macOS build is Apple Silicon only.
+- **Linux:** run `chmod +x TRACE && ./TRACE`. It needs glibc 2.35 or newer (Ubuntu 22.04+, Fedora 36+, Debian 12+) and a desktop session.
+- **`No module named 'tkinter'` (pip or source install):** on Ubuntu/Debian run `sudo apt install python3-tk`. On macOS, use Python from python.org.
+- **No data coming in:** check the console IP, that both devices are on the same network and subnet, and that UDP 33740 isn't blocked by a firewall or VPN.
+
+## Verify the Linux download (optional)
+
+The Linux zip is signed with a dedicated GPG key. The public key is in the repo at `gpg-signing-key/trace-public-key.asc`.
+
+```
+gpg --import trace-public-key.asc
+gpg --verify gt7telem-linux.zip.asc gt7telem-linux.zip
+```
+
+## Credits
+
+Original UDP protocol work by [Bornhall](https://github.com/Bornhall/gt7telemetry). Car and track database by [ddm999](https://github.com/ddm999/gt7info). TRACE is a community tool and is not affiliated with Polyphony Digital or Sony Interactive Entertainment.
