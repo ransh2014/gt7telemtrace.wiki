@@ -17,6 +17,12 @@ Also check:
 
 Auto-Detect not finding the console? It uses a plain network broadcast, which can miss the console if you have a VPN or several network adapters. Typing the IP in manually always works.
 
+## The STRATEGY panel shows `--` or looks off
+
+- **Fuel shows `--`:** fuel per lap is the median of your recent *clean* laps, so it needs a few of them first. Pit laps, spins and in/out laps are ignored. Keep driving and it fills in.
+- **Tyre figures are estimates:** GT7 doesn't send tyre wear over telemetry, so the tyre-stint numbers are a projection, not a reading. They're labelled (est.) for that reason.
+- **Stint looks wrong after a pit stop:** a refuel starts a new stint automatically. If you changed tyres without refuelling, or the stint didn't reset, click **[ NEW TYRES ]** to start a fresh one.
+
 ## Windows
 
 - **SmartScreen blocked it / "unrecognized app":** click **More info**, then **Run anyway**. `TRACE.exe` isn't code-signed yet (a free SignPath Foundation certificate has been applied for).
