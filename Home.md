@@ -26,6 +26,8 @@ Package-manager releases go through a review step, so a new version can take a l
 2. Make sure your PC and your PS4/PS5 are on the **same network**.
 3. In the Live Dashboard, enter your console's IP address (or use **Auto-Detect**), then start a session in GT7.
 4. Record laps, then open them in Lap Analyst (17 chart groups, A/B lap compare, replay) or Race Analyst.
+5. Watch the **STRATEGY (est.)** panel in the Live Dashboard: fuel per lap, laps of fuel left, a finish check, a suggested pit-by lap, and an estimate of how your tyres are fading. GT7 doesn't send tyre wear, so the tyre figures are estimates. A refuel starts a new stint automatically; press **[ NEW TYRES ]** after a tyre-only stop. See the [[FAQ]] for what each number means.
+6. In Lap Analyst, click **Export Lap Card (PNG)** to turn a lap into a shareable 1200x630 image.
 
 TRACE sends a heartbeat to the console on **UDP port 33739** and receives telemetry on **UDP port 33740**. If nothing shows up, allow UDP 33740 through your firewall.
 
