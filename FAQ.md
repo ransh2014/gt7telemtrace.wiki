@@ -10,6 +10,20 @@ Yes. The telemetry UDP stream is identical on PS4 and PS5. Just set your PS5's I
 
 **Lap Analyst** compares two individual laps in detail: 17 chart groups, sector timing, heat maps, A/B compare and replay. **Race Analyst** compares two full race sessions side by side, with synced replay and CSV/HTML export.
 
+## What do the STRATEGY (est.) numbers in the Live Dashboard mean?
+
+- **FUEL/LAP** is the median fuel burn over your last few clean laps. A lap with a refuel, or the laps after a restart, are ignored, so one thirsty lap can't skew it.
+- **FUEL LAPS** is how many laps the fuel you have left will cover.
+- **FINISH** (races only) shows how many laps of fuel you'd have spare, or how far short you are. **PIT BY** is the lap to come in on to keep half a lap of fuel in hand. Practice and time trial have no race length, so only PIT BY shows there.
+- A leading **~** means the figure is based on fewer than 3 laps.
+- **PACE LOSS** is how much slower your recent laps are than your best lap of the stint, **TREND** is the per-lap change, and **TYRES** turns that into Fresh / Good / Fading / Worn.
+
+GT7 doesn't send tyre wear at all, so the tyre figures are **estimates**. Fuel burn-off makes the car quicker as a stint goes on, which hides some wear, so they under-read rather than over-read. A refuel starts a new stint automatically; for a tyre-only stop press **[ NEW TYRES ]**.
+
+## How do I share a lap?
+
+Load the lap in Lap Analyst and click **Export Lap Card (PNG)** in the EXPORT panel. You get a 1200x630 image with the car, track, lap time, thirds, headline stats, a speed-coloured track map and the speed and pedal traces, ready to post anywhere.
+
 ## Can I change how often samples are recorded?
 
 Yes. The Live Dashboard has an optional **REC RATE** dropdown (10 / 20 / 30 / 60 Hz). It only affects Record Lap / Record Race, and it never invents data between real packets; it just thins samples to the rate you pick. Laps and races recorded at different rates still compare correctly.
