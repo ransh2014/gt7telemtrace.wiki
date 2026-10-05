@@ -8,7 +8,7 @@ Yes. The telemetry UDP stream is identical on PS4 and PS5. Just set your PS5's I
 
 ## What's the difference between Lap Analyst and Race Analyst?
 
-**Lap Analyst** compares two individual laps in detail: 17 chart groups, sector timing, heat maps, A/B compare and replay. **Race Analyst** compares two full race sessions side by side, with synced replay and CSV/HTML export.
+**Lap Analyst** compares two individual laps in detail: 19 chart groups, sector timing, heat maps, A/B compare, replay, Corners and a Theoretical-best lap. **Race Analyst** compares two full race sessions side by side, with synced replay, CSV/HTML export, and Corners and Consistency tabs across the whole race.
 
 ## What do the STRATEGY (est.) numbers in the Live Dashboard mean?
 
@@ -20,9 +20,9 @@ Yes. The telemetry UDP stream is identical on PS4 and PS5. Just set your PS5's I
 
 GT7 doesn't send tyre wear at all, so the tyre figures are **estimates**. Fuel burn-off makes the car quicker as a stint goes on, which hides some wear, so they under-read rather than over-read. A refuel starts a new stint automatically; for a tyre-only stop press **[ NEW TYRES ]**.
 
-## How do I share a lap?
+## How do I share a lap or a race?
 
-Load the lap in Lap Analyst and click **Export Lap Card (PNG)** in the EXPORT panel. You get a 1200x630 image with the car, track, lap time, thirds, headline stats, a speed-coloured track map and the speed and pedal traces, ready to post anywhere.
+Load the lap in Lap Analyst and click **Export Lap Card (PNG)** in the EXPORT panel. You get a 1200x630 image with the car, track, lap time, headline stats, the speed trace cut into sectors with their times, a speed-coloured track map and the fuel used, ready to post anywhere. In Race Analyst, **Export Race Card (PNG)** makes the matching card for a race: every lap time with the best highlighted, a track map, stop laps and fuel per lap.
 
 ## Can I change how often samples are recorded?
 
@@ -78,6 +78,29 @@ The GT7 UDP telemetry stream was reverse-engineered by the community, notably [B
 ## Where do car and track names come from?
 
 GT7 only reports a numeric car ID and no track ID at all. Both the car lookup and the TRACK dropdown are sourced from [ddm999's gt7info](https://github.com/ddm999/gt7info) community database.
+
+## What do the Corners, Theoretical and Consistency tabs do?
+
+- **Corners** (Lap Analyst) finds each corner on the loaded lap and, with Compare on and your PB loaded as lap B, scores it against the same corner on the PB: brake point, minimum speed, throttle-on point and time gained or lost. After each lap, the Dashboard log and this tab name the three corners costing you the most time.
+- **Corners** (Race Analyst) scores every lap of a race corner by corner, with a lap x corner heat-map plus the average per corner. The **Corner baseline** button switches between the best lap of the race and your saved PB lap for that car and track.
+- **Theoretical** (Lap Analyst) stitches the fastest micro-sector from each of your laps on a car and track into the lap you could drive, and shows which zones hold your best real lap back.
+- **Consistency** (Race Analyst) shows lap-time spread, trend, a 0-100 consistency score and your most and least consistent corners. Pit laps and spins (more than 7% off your best) are left out.
+
+## What is VS TOP in the Live Dashboard?
+
+The live gap to the fastest public leaderboard lap for your current car and track. The Dashboard fetches that lap once per car and track per run (a single read-only request) and compares you against it as you drive. It's skipped silently when you're offline or nobody has set a lap. Untick **TOP-LAP GHOST** to turn the request off.
+
+## Does TRACE read alerts out loud?
+
+Yes. Fuel-low and tyre hot/cold alerts on the Dashboard are spoken through your system's voice. It's built into Windows and macOS; on Linux install `speech-dispatcher` or `espeak-ng`. If no voice is available it falls back to the alert sound. Untick **VOICE ALERTS** to mute it, or **NOTIFICATIONS** to turn off the new-PB and race-end pop-ups and sounds.
+
+## Does TRACE check for updates?
+
+Yes. On startup the Launcher asks GitHub whether a newer release exists and shows a small banner if so. That request goes to GitHub only and carries no version, ID or usage data. Untick **CHECK FOR UPDATES** in the Live Dashboard header to switch it off. See https://gt7trace.netlify.app/privacy for the full details.
+
+## Where can I see my best laps?
+
+The **Records** link in the Launcher footer opens your best lap for every car and track, built from your saved laps.
 
 ## How do I get help or report a bug?
 
