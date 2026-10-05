@@ -23,6 +23,18 @@ Auto-Detect not finding the console? It uses a plain network broadcast, which ca
 - **Tyre figures are estimates:** GT7 doesn't send tyre wear over telemetry, so the tyre-stint numbers are a projection, not a reading. They're labelled (est.) for that reason.
 - **Stint looks wrong after a pit stop:** a refuel starts a new stint automatically. If you changed tyres without refuelling, or the stint didn't reset, click **[ NEW TYRES ]** to start a fresh one.
 
+## No spoken alerts, or VS TOP is empty
+
+- **No voice:** alerts are read out through your system's voice. Windows and macOS have one built in; on Linux install `speech-dispatcher` or `espeak-ng`. Without a voice TRACE plays the alert sound instead. Also check that **VOICE ALERTS** is ticked.
+- **No pop-ups or sounds on a new PB or race end:** tick **NOTIFICATIONS** in the Live Dashboard.
+- **VS TOP shows nothing:** it needs an internet connection, at least one public leaderboard lap for that car and track, and **TOP-LAP GHOST** ticked. Otherwise it's skipped silently.
+
+## A tab looks empty (Corners, Theoretical, Consistency)
+
+- **Corners (Lap Analyst):** to score against your PB, turn Compare on and load your PB as lap B. In Race Analyst, use **Corner baseline** to switch between the best lap of the race and your saved PB for that car and track.
+- **Theoretical:** it stitches your fastest micro-sectors, so it needs more than one saved lap for the same car and track.
+- **Consistency:** it needs a few clean laps. Pit laps and spins (more than 7% off your best) are left out.
+
 ## Windows
 
 - **SmartScreen blocked it / "unrecognized app":** click **More info**, then **Run anyway**. `TRACE.exe` isn't code-signed yet (a free SignPath Foundation certificate has been applied for).
