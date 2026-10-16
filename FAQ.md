@@ -46,7 +46,7 @@ Load a lap in Lap Analyst and click **Submit to Leaderboard** in the LEADERBOARD
 
 ## Is my leaderboard submission public?
 
-Yes. The leaderboard is public by design, so anyone using TRACE can see the Top-10 for a car and track and download a lap as a ghost. Use a PSN name you're fine having attached to that lap time. Physically impossible times are rejected automatically, and times beating the record by more than 20% are held for manual review before they publish. See https://gt7trace.netlify.app/privacy for exactly what is and isn't collected.
+Yes. The leaderboard is public by design, so anyone using TRACE can see the Top-10 for a car and track and download a lap as a ghost. Use a PSN name you're fine having attached to that lap time. Physically impossible times are rejected automatically, and suspiciously fast first times for a car and track are held for manual review before they publish. See https://gt7trace.netlify.app/privacy for exactly what is and isn't collected.
 
 ## What's the Consensus tab in Lap Analyst?
 
