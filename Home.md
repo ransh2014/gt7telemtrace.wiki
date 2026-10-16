@@ -15,6 +15,7 @@
 | Windows (Scoop) | `scoop bucket add gt7telem https://github.com/ransh2014/scoop-gt7telem` then `scoop install gt7telem/gt7telem` |
 | Windows (Chocolatey) | `choco install gt7telem` |
 | macOS, Apple Silicon (Homebrew) | `brew tap ransh2014/gt7telem` then `brew install --cask gt7telem` |
+| Android (sideload) | `gt7telem-android.apk` from the latest [release](https://github.com/ransh2014/gt7telemtrace/releases/latest); the phone receives the PS5's telemetry itself |
 | Any OS (Python 3.10+) | `pip install gt7tracetelem` |
 | Direct download | `gt7telem-windows.zip`, `gt7telem-macos.zip`, `gt7telem-linux.zip` or `gt7telem-source.zip` from the website or the latest [release](https://github.com/ransh2014/gt7telemtrace/releases/latest) |
 
@@ -27,7 +28,7 @@ Package-manager releases go through a review step, so a new version can take a l
 3. In the Live Dashboard, enter your console's IP address (or use **Auto-Detect**), then start a session in GT7.
 4. Record laps, then open them in Lap Analyst (19 chart groups, A/B lap compare, replay) or Race Analyst (17 chart groups, with Corners and Consistency tabs).
 5. Watch the **STRATEGY (est.)** panel in the Live Dashboard: fuel per lap, laps of fuel left, a finish check, a suggested pit-by lap, and an estimate of how your tyres are fading. GT7 doesn't send tyre wear, so the tyre figures are estimates. A refuel starts a new stint automatically; press **[ NEW TYRES ]** after a tyre-only stop. See the [[FAQ]] for what each number means.
-6. In Lap Analyst, click **Export Lap Card (PNG)** to turn a lap into a shareable 1200x630 image (stats, sector chart, speed-coloured track map, fuel). Race Analyst has a matching **Export Race Card (PNG)**.
+6. In Lap Analyst, click **Export Lap Card (PNG)** to turn a lap into a shareable 1200x630 image (car, track, lap time, top speed, fuel used, speed trace and speed-coloured track map). Race Analyst has a matching **Export Race Card (PNG)**.
 7. Open the **Corners**, **Theoretical** and (Race Analyst) **Consistency** tabs to see where your time goes. After each lap the Dashboard log also names the three corners that cost you the most time, and **VS TOP** shows your live gap to the fastest public leaderboard lap for that car and track.
 8. Spoken fuel and tyre alerts, the update check and the top-lap ghost each have a checkbox in the Live Dashboard (**VOICE ALERTS**, **CHECK FOR UPDATES**, **TOP-LAP GHOST**). The **Records** link in the Launcher footer lists your best lap for every car and track. See the [[FAQ]] for details.
 
@@ -41,7 +42,7 @@ TRACE sends a heartbeat to the console on **UDP port 33739** and receives teleme
 
 ## Troubleshooting
 
-- **Windows SmartScreen warning:** click *More info* then *Run anyway*. `TRACE.exe` isn't code-signed yet.
+- **Windows SmartScreen warning:** click *More info* then *Run anyway*. `TRACE.exe` isn't code-signed yet (the SignPath Foundation application wasn't approved yet).
 - **macOS "unidentified developer":** right-click `TRACE.app`, choose *Open*, then *Open* again. Still refused? Run `xattr -cr /Applications/TRACE.app` once. The macOS build is Apple Silicon only.
 - **Linux:** run `chmod +x TRACE && ./TRACE`. It needs glibc 2.35 or newer (Ubuntu 22.04+, Fedora 36+, Debian 12+) and a desktop session.
 - **`No module named 'tkinter'` (pip or source install):** on Ubuntu/Debian run `sudo apt install python3-tk`. On macOS, use Python from python.org.

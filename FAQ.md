@@ -30,7 +30,7 @@ Yes. The Live Dashboard has an optional **REC RATE** dropdown (10 / 20 / 30 / 60
 
 ## Why is TRACK a dropdown instead of a text box?
 
-GT7's telemetry doesn't report a track ID the way it does a car ID, so there's nothing to auto-detect. A free-typed name would quietly split one track's laps across spellings like "suzuka" and "Suzuka Circuit". The dropdown is a searchable picker seeded from the community gt7info course database (120+ circuits and layouts).
+GT7's telemetry doesn't report a track ID the way it does a car ID, so TRACE guesses the track from where the lap starts ("Looks like X - use it?", never filled silently). A free-typed name would quietly split one track's laps across spellings like "suzuka" and "Suzuka Circuit". The dropdown is a searchable picker seeded from the community gt7info course database (120+ circuits and layouts).
 
 ## A new GT7 track or car isn't in the list. What do I do?
 
@@ -65,7 +65,11 @@ A "Good signature" result confirms the file matches what was built in CI. (GPG w
 
 ## Why does Windows say the app is unrecognized?
 
-`TRACE.exe` isn't code-signed yet, which is expected for an indie tool. Click **More info**, then **Run anyway**. TRACE has applied for a free certificate through the SignPath Foundation. If your antivirus quarantines it, that's a false positive common with PyInstaller-built apps.
+`TRACE.exe` isn't code-signed yet, which is expected for an indie tool. Click **More info**, then **Run anyway**. TRACE applied for a free certificate through the SignPath Foundation but wasn't approved yet (they want more public adoption first), so it will reapply later. If your antivirus quarantines it, that's a false positive common with PyInstaller-built apps.
+
+## Is there an Android app?
+
+Yes. `gt7telem-android.apk` on the [latest release](https://github.com/ransh2014/gt7telemtrace/releases/latest) is a standalone phone version of the Live Dashboard, Lap Analyst and Race Analyst. The phone receives your PS5's telemetry over Wi-Fi itself, so no PC is needed. It is sideloaded, not on the Play Store; see [[Install]].
 
 ## Is there a native macOS app?
 
@@ -105,3 +109,15 @@ The **Records** link in the Launcher footer opens your best lap for every car an
 ## How do I get help or report a bug?
 
 Open an issue: https://github.com/ransh2014/gt7telemtrace/issues
+
+## How do I record laps without pressing a button?
+
+Tick **AUTO LAP** in the Live Dashboard's Preferences row. In time trial, practice and free run it arms Record Lap by itself once you are driving and saves every lap; races already start on their own. It is off by default.
+
+## Why did TRACE ask me to pick a track when saving?
+
+No track was set, so it would have saved as "unknown". The box lists the likeliest tracks first (matched from where the lap started and its length); pick one or save as unknown. TRACE also warns about this when you start recording.
+
+## Can duplicate or junk laps get saved? How do I clean them up?
+
+Laps that are too short, never moved, or identical to the lap just saved are refused. For copies that already exist, Lap Analyst's **Find Duplicate Laps** button moves the extras into a `_duplicates` folder; nothing is deleted.

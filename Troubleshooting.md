@@ -37,7 +37,7 @@ Auto-Detect not finding the console? It uses a plain network broadcast, which ca
 
 ## Windows
 
-- **SmartScreen blocked it / "unrecognized app":** click **More info**, then **Run anyway**. `TRACE.exe` isn't code-signed yet (a free SignPath Foundation certificate has been applied for).
+- **SmartScreen blocked it / "unrecognized app":** click **More info**, then **Run anyway**. `TRACE.exe` isn't code-signed yet (a free SignPath Foundation certificate was applied for but not approved yet; TRACE will reapply once it has more public adoption).
 - **Antivirus quarantined it:** a common false positive with PyInstaller-built apps. Restore the file and allowlist it.
 - **Firewall prompt on first run:** allow TRACE on your private network so it can receive UDP 33740.
 
