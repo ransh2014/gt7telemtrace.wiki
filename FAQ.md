@@ -30,7 +30,7 @@ Yes. The Live Dashboard has an optional **REC RATE** dropdown (10 / 20 / 30 / 60
 
 ## Why is TRACK a dropdown instead of a text box?
 
-GT7's telemetry doesn't report a track ID the way it does a car ID, so TRACE guesses the track from where the lap starts ("Looks like X - use it?", never filled silently). A free-typed name would quietly split one track's laps across spellings like "suzuka" and "Suzuka Circuit". The dropdown is a searchable picker seeded from the community gt7info course database (120+ circuits and layouts).
+GT7's telemetry doesn't report a track ID the way it does a car ID, so TRACE guesses the track from where the lap starts ("Looks like X - use it?", never filled silently; in a race it shows about one lap in, once you cross the start line). A free-typed name would quietly split one track's laps across spellings like "suzuka" and "Suzuka Circuit". The dropdown is a searchable picker seeded from the community gt7info course database (120+ circuits and layouts).
 
 ## A new GT7 track or car isn't in the list. What do I do?
 
