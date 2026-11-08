@@ -121,3 +121,23 @@ No track was set, so it would have saved as "unknown". The box lists the likelie
 ## Can duplicate or junk laps get saved? How do I clean them up?
 
 Laps that are too short, never moved, or identical to the lap just saved are refused. For copies that already exist, Lap Analyst's **Find Duplicate Laps** button moves the extras into a `_duplicates` folder; nothing is deleted.
+
+## How do I see my telemetry on my phone or tablet?
+
+In the Live Dashboard tick **`WEB UI :8080`** and **`ALLOW REMOTE`**, then open the address shown next to them (for example `http://192.168.1.5:8080`) in the phone's browser. The phone must be on the same Wi-Fi as the PC. Click the address in the Dashboard to copy it. Swipe left/right or tap the tabs to change page; on a computer use the `1`-`5` or arrow keys.
+
+## Is the web dashboard safe?
+
+It is read-only (the page can't send anything to TRACE or your console), off by default and local to your network. With only `WEB UI` ticked it listens on this PC only. With `ALLOW REMOTE` it listens on your whole local network and has **no password**, so anyone on the same Wi-Fi/LAN could open it and watch your live telemetry. Only use `ALLOW REMOTE` on a network you trust, and untick it when you're done.
+
+## Does it need the internet?
+
+No. The page, its code and its fonts are built into TRACE and the live values travel only over your own network.
+
+## Can I change the port or the update rate?
+
+Yes, edit `WEBUI_PORT` (default 8080) and `WEBUI_HZ` (default 30, allowed 5-60) in `settings.json` while TRACE is closed. The `WEB UI :8080` label shows the port in use.
+
+## Can I keep the phone screen on?
+
+Press **AWAKE** at the top of the page (uses your browser's Screen Wake Lock; not every browser supports it, in which case raise the phone's screen timeout instead).

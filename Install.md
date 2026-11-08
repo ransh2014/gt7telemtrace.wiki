@@ -90,6 +90,8 @@ pip install gt7tracetelem
 
 The PyPI package is called `gt7tracetelem`. If you ever installed a different package called `gt7telem`, check for it first with `pip show gt7telem`, because the two can conflict.
 
+`pip install gt7tracetelem` now also installs `websockets` (needed only for the web dashboard). If you installed from source, run `pip install -r requirements.txt` again.
+
 ## Any OS: Python source zip
 
 Download `gt7telem-source.zip`, extract it, then:

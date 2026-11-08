@@ -66,6 +66,13 @@ Auto-Detect not finding the console? It uses a plain network broadcast, which ca
 - A standalone `.exe` or Linux binary unzipped into a folder you can write to stays **portable** and keeps `laps/` and `settings.json` right next to itself.
 - Installed through Chocolatey, WinGet or as the macOS app, it uses the per-user folders above so upgrades can't wipe your laps.
 
+## Web dashboard (WEB UI)
+
+- **Web UI: the phone can't open the address:** `ALLOW REMOTE` isn't ticked (without it the page is reachable from this PC only), the phone is on a different or guest Wi-Fi with client isolation, or the firewall is blocking it. On Windows allow TRACE/Python on **Private networks** (or TCP port 8080) in Windows Defender Firewall. Use the `192.168.x.x` address shown in the Dashboard, not `localhost`
+- **`Web UI: failed to start` in the Dashboard log:** Port 8080 is already in use (another app or a dev server) or the `websockets` package is missing. Close whatever uses the port or change `WEBUI_PORT`; for the package run `pip install websockets`
+- **Web page says "Waiting for telemetry":** The page is connected to TRACE but the console isn't sending data. Check the Dashboard shows LIVE and the console IP is right
+- **Web page says "Disconnected":** TRACE was closed or the web UI was unticked. It reconnects by itself when the server comes back
+
 ## A new GT7 car or track is missing
 
 - **Track:** run `add_track.py` from the Python source download (or `gt7telem-add-track` if you installed with pip, Chocolatey or WinGet). It asks only for the track name and saves it so it survives upgrades.
