@@ -4,7 +4,9 @@ Pick whichever fits you. The standalone downloads need **no Python**; the pip an
 
 ## Windows
 
-**Package manager (easiest):**
+**Microsoft Store:** search for **TRACE: Racing Telemetry & Lap Analysis** in the Microsoft Store and click Install. It updates itself and has no SmartScreen warning. Use version 1.5.3 or newer (1.5.2 and older Store builds could fail to open).
+
+**Package manager:**
 
 ```
 winget install ransh2014.TRACE
@@ -73,6 +75,10 @@ Download `gt7telem-android.apk` from the [latest release](https://github.com/ran
 - The phone receives the telemetry itself, so no PC is needed.
 - The APK is signed with TRACE's own key (not Google Play), so Android shows its normal unknown-source prompt.
 - Laps are saved in the app's own folder. Use **Backup Laps** on the launcher to zip them out.
+
+## Terminal edition
+
+Run `gt7telem tui` (pip or source install) or `TRACE.exe tui` (Windows download) to use TRACE inside a terminal. On Windows, use [Windows Terminal](https://aka.ms/terminal) for full colour and mouse support.
 
 ## Any OS: pip
 
