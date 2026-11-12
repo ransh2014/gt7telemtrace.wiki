@@ -41,6 +41,9 @@ Auto-Detect not finding the console? It uses a plain network broadcast, which ca
 - **Antivirus quarantined it:** a common false positive with PyInstaller-built apps. Restore the file and allowlist it.
 - **Firewall prompt on first run:** allow TRACE on your private network so it can receive UDP 33740.
 
+- **Microsoft Store version does nothing when opened (1.5.2 or older):** it was stuck probing its read-only install folder. Update to 1.5.3 or newer from the Microsoft Store (Library, Get updates). If a stuck TRACE is still running, end it in Task Manager first.
+- **Terminal edition looks rough on Windows:** run `TRACE.exe tui` or `gt7telem tui` inside [Windows Terminal](https://aka.ms/terminal) rather than the old console window.
+
 ## macOS
 
 - **"Unidentified developer" / app can't be opened:** right-click `TRACE.app`, choose **Open**, then **Open** again.
