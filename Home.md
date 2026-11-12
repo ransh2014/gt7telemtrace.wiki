@@ -11,6 +11,7 @@
 
 | Platform | Command / download |
 |---|---|
+| Windows (Microsoft Store) | Search **TRACE: Racing Telemetry & Lap Analysis** in the Microsoft Store, or open it from the [website](https://gt7trace.netlify.app/setup) |
 | Windows (winget) | `winget install ransh2014.TRACE` |
 | Windows (Scoop) | `scoop bucket add gt7telem https://github.com/ransh2014/scoop-gt7telem` then `scoop install gt7telem/gt7telem` |
 | Windows (Chocolatey) | `choco install gt7telem` |
@@ -32,6 +33,8 @@ Package-manager releases go through a review step, so a new version can take a l
 7. Open the **Corners**, **Theoretical** and (Race Analyst) **Consistency** tabs to see where your time goes. After each lap the Dashboard log also names the three corners that cost you the most time, and **VS TOP** shows your live gap to the fastest public leaderboard lap for that car and track.
 8. Spoken fuel and tyre alerts, the update check and the top-lap ghost each have a checkbox in the Live Dashboard (**VOICE ALERTS**, **CHECK FOR UPDATES**, **TOP-LAP GHOST**). The **Records** link in the Launcher footer lists your best lap for every car and track. See the [[FAQ]] for details.
 9. **LAN web dashboard (new in 1.0.0, off by default):** Tick **`WEB UI :8080`** in the Live Dashboard and open the address it shows from any phone, tablet or PC on the same Wi-Fi for a live, read-only dash: speedo, tacho with shift lights, gear, throttle/brake/steering trace, G-force circle, tyre temps and slip, fuel and strategy estimates, lap timing, delta, `VS TOP` and a live track map. Five pages (HUD, Inputs & G, Tyres & Fuel, Timing, Full), km/h or mph, dark or light theme, fullscreen and keep-screen-awake. It works with no internet and sends nothing to the internet.
+
+**Terminal edition (new in 1.5.0):** run `gt7telem tui` (or `TRACE.exe tui`, or the **Terminal UI** link in the Launcher footer) to use TRACE inside a terminal on Windows, macOS and Linux. Five screens (keys `1`-`5`, `?` for help): Live, Lap Analyst, Race Analyst, Records and Settings, with lap and race recording, auto lap, delta, coach cues and pit calls. It shares its code with the windows, so charts, analysis and exports match. On Windows use [Windows Terminal](https://aka.ms/terminal) for full colour and mouse support. Over SSH with no display, plain `gt7telem` opens it automatically.
 
 TRACE sends a heartbeat to the console on **UDP port 33739** and receives telemetry on **UDP port 33740**. If nothing shows up, allow UDP 33740 through your firewall.
 
