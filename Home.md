@@ -16,7 +16,7 @@
 | Windows (Scoop) | `scoop bucket add gt7telem https://github.com/ransh2014/scoop-gt7telem` then `scoop install gt7telem/gt7telem` |
 | Windows (Chocolatey) | `choco install gt7telem` |
 | macOS, Apple Silicon (Homebrew) | `brew tap ransh2014/gt7telem` then `brew install --cask gt7telem` |
-| Android (sideload) | `gt7telem-android.apk` from the latest [release](https://github.com/ransh2014/gt7telemtrace/releases/latest); the phone receives the PS5's telemetry itself |
+| Android (sideload) | `gt7telem-android.apk` (**TRACE Lite**) or `gt7telem-android-ai.apk` (**TRACE AI**, with the optional local AI wording) from the latest [release](https://github.com/ransh2014/gt7telemtrace/releases/latest); the phone receives the PS5's telemetry itself |
 | Any OS (Python 3.10+) | `pip install gt7tracetelem` |
 | Direct download | `gt7telem-windows.zip`, `gt7telem-macos.zip`, `gt7telem-linux.zip` or `gt7telem-source.zip` from the website or the latest [release](https://github.com/ransh2014/gt7telemtrace/releases/latest) |
 
@@ -33,6 +33,14 @@ Package-manager releases go through a review step, so a new version can take a l
 7. Open the **Corners**, **Theoretical** and (Race Analyst) **Consistency** tabs to see where your time goes. After each lap the Dashboard log also names the three corners that cost you the most time, and **VS TOP** shows your live gap to the fastest public leaderboard lap for that car and track.
 8. Spoken fuel and tyre alerts, the update check and the top-lap ghost each have a checkbox in the Live Dashboard (**VOICE ALERTS**, **CHECK FOR UPDATES**, **TOP-LAP GHOST**). The **Records** link in the Launcher footer lists your best lap for every car and track. See the [[FAQ]] for details.
 9. **LAN web dashboard (new in 1.0.0, off by default):** Tick **`WEB UI :8080`** in the Live Dashboard and open the address it shows from any phone, tablet or PC on the same Wi-Fi for a live, read-only dash: speedo, tacho with shift lights, gear, throttle/brake/steering trace, G-force circle, tyre temps and slip, fuel and strategy estimates, lap timing, delta, `VS TOP` and a live track map. Five pages (HUD, Inputs & G, Tyres & Fuel, Timing, Full), km/h or mph, dark or light theme, fullscreen and keep-screen-awake. It works with no internet and sends nothing to the internet.
+
+**New in 1.6.0:**
+- **Android gets the analysis tools:** driving coach (with spoken cues), setup advisor, race engineer, Driver DNA, practice plan, lap validation, dyno comparison, 3D replay export, friends groups and the `/overlay` page, with the same wording as the PC. Two APKs: **TRACE Lite** and **TRACE AI**.
+- **Export to MoTeC (.ld)** (PC and terminal): writes a lap as a MoTeC log. Not yet opened in MoTeC i2 by the developer; please report problems.
+- **Export video overlay** (PC and terminal, needs [ffmpeg](https://ffmpeg.org/download.html)): burns a lap's HUD into your own gameplay video.
+- **Local AI wording** (optional, off by default): a small model on your own device rewords the coach's tips after a lap. Nothing is sent anywhere. Not offered in the Microsoft Store build. *Built with Llama.*
+- **Share lap link** (optional, PC and Android): uploads one lap, after a confirmation, so anyone with the link can view it at `gt7trace.netlify.app/lap`. Deleted after 90 days or when you delete it.
+See the [[FAQ]] and the [privacy page](https://gt7trace.netlify.app/privacy).
 
 **Terminal edition (new in 1.5.0):** run `gt7telem tui` (or `TRACE.exe tui`, or the **Terminal UI** link in the Launcher footer) to use TRACE inside a terminal on Windows, macOS and Linux. Five screens (keys `1`-`5`, `?` for help): Live, Lap Analyst, Race Analyst, Records and Settings, with lap and race recording, auto lap, delta, coach cues and pit calls. It shares its code with the windows, so charts, analysis and exports match. On Windows use [Windows Terminal](https://aka.ms/terminal) for full colour and mouse support. Over SSH with no display, plain `gt7telem` opens it automatically.
 

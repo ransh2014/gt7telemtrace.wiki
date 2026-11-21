@@ -83,6 +83,18 @@ Auto-Detect not finding the console? It uses a plain network broadcast, which ca
 
 The new entry shows up the next time you open the Dashboard.
 
+## Export video overlay is greyed out
+
+ffmpeg isn't installed. Install it from [ffmpeg.org](https://ffmpeg.org/download.html) so it is on your PATH (or set `FFMPEG_PATH` in `settings.json` to the ffmpeg executable) and reopen Lap Analyst. Pick a different output file name than the original video.
+
+## Share lap link fails
+
+"Couldn't reach the server": check your connection and try again. "Account no longer valid": create the free account again from **Submit to Leaderboard**, then share again. Limit: 20 shares a day. A link that says "not found" was deleted or is older than 90 days.
+
+## Local AI wording won't turn on
+
+Read the warning: it shows your CPU cores, RAM and the download size (about 1.5 GB of disk needed). It isn't offered in the Microsoft Store build. On a phone with under 5 GB of RAM use TRACE Lite instead of TRACE AI. If a tip still reads like the plain rules text, the AI's sentence failed the check and was discarded, which is by design.
+
 ## Still stuck?
 
 Open an issue with your OS, how you installed TRACE and what you see: https://github.com/ransh2014/gt7telemtrace/issues

@@ -4,7 +4,7 @@ Pick whichever fits you. The standalone downloads need **no Python**; the pip an
 
 ## Windows
 
-**Microsoft Store:** search for **TRACE: Racing Telemetry & Lap Analysis** in the Microsoft Store and click Install. It updates itself and has no SmartScreen warning. Use version 1.5.3 or newer (1.5.2 and older Store builds could fail to open).
+**Microsoft Store:** search for **TRACE: Racing Telemetry & Lap Analysis** in the Microsoft Store and click Install. It updates itself and has no SmartScreen warning. Use version 1.5.3 or newer (1.5.2 and older Store builds could fail to open). The Store build does not offer the optional local AI wording (Store apps can't download or run extra programs); use the zip or pip for that.
 
 **Package manager:**
 
@@ -69,7 +69,7 @@ chmod +x TRACE && ./TRACE
 
 ## Android (sideload)
 
-Download `gt7telem-android.apk` from the [latest release](https://github.com/ransh2014/gt7telemtrace/releases/latest) on your phone and open it. Android will ask you to allow **Install unknown apps** for your browser or file manager the first time.
+Download `gt7telem-android.apk` (**TRACE Lite**) from the [latest release](https://github.com/ransh2014/gt7telemtrace/releases/latest) on your phone and open it. Want the optional local AI wording? Download `gt7telem-android-ai.apk` (**TRACE AI**) instead: a separate app that installs next to Lite, about 0.8 GB, 64-bit phones only, and best on a phone with 6 GB of RAM or more (8 GB recommended; under 5 GB use Lite). Android will ask you to allow **Install unknown apps** for your browser or file manager the first time.
 
 - Needs Android 8.0 or newer, and the phone on the same Wi-Fi as your PS5. Enter the PS5's IP or tap **Auto-Detect**.
 - The phone receives the telemetry itself, so no PC is needed.
@@ -79,6 +79,11 @@ Download `gt7telem-android.apk` from the [latest release](https://github.com/ran
 ## Terminal edition
 
 Run `gt7telem tui` (pip or source install) or `TRACE.exe tui` (Windows download) to use TRACE inside a terminal. On Windows, use [Windows Terminal](https://aka.ms/terminal) for full colour and mouse support.
+
+## Optional extras
+
+- **Local AI wording on the PC:** `pip install "gt7tracetelem[ai]"` for pip installs; the Windows `TRACE.exe` downloads a pinned `llama-server` itself. Turning the switch on shows a spec check and the download size first (about 1.5 GB of disk) and downloads nothing until you say yes.
+- **Video overlay export:** install [ffmpeg](https://ffmpeg.org/download.html) so it is on your PATH (or set `FFMPEG_PATH` in `settings.json`). Without it the button is greyed out and everything else works.
 
 ## Any OS: pip
 

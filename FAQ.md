@@ -24,6 +24,18 @@ GT7 doesn't send tyre wear at all, so the tyre figures are **estimates**. Fuel b
 
 Load the lap in Lap Analyst and click **Export Lap Card (PNG)** in the EXPORT panel. You get a 1200x630 image with the car, track, lap time, headline stats, the speed trace cut into sectors with their times, a speed-coloured track map and the fuel used, ready to post anywhere. In Race Analyst, **Export Race Card (PNG)** makes the matching card for a race: every lap time with the best highlighted, a track map, stop laps and fuel per lap.
 
+## How do I share a lap as a link?
+
+Load the lap in Lap Analyst (PC or Android) and click **Share lap link**. TRACE first says "This uploads this lap's telemetry so anyone with the link can view it. It is deleted after 90 days or when you delete it." and sends nothing until you confirm. It then copies a link like `https://gt7trace.netlify.app/lap?id=...` that opens a read-only page with the car, track, lap time, speed, throttle and brake traces and a track map. Use **Delete shared lap** to remove it early (from the device that shared it). It needs the same free account as the leaderboard (display name only) and is limited to 20 shares a day. Links are unlisted and the page isn't indexed by search engines. Details: [privacy page](https://gt7trace.netlify.app/privacy#shared-laps).
+
+## What is the local AI wording?
+
+An optional, off-by-default extra. A small language model (Llama 3.2 1B Instruct) on your own device rewords the coach's tips after a lap. The rules decide what to say; a check throws the AI's sentence away unless every number, corner label and direction word is unchanged. It never runs while you drive, there is no chat, and nothing is sent anywhere. PC: tick **LOCAL AI WORDING** (it warns you and shows the download size first). Android: install the separate **TRACE AI** app. It is not offered in the Microsoft Store build. *Built with Llama*; Llama 3.2 is licensed under the [Llama 3.2 Community License](https://www.llama.com/llama3_2/license/).
+
+## What are Export to MoTeC and Export video overlay?
+
+Both are in Lap Analyst on the PC (and the terminal edition), not on Android. **Export to MoTeC (.ld)** writes the open lap as a MoTeC log (it has not been opened in MoTeC i2 by the developer yet, so please report any file i2 refuses). **Export video overlay** burns the lap's HUD (speed, gear, rpm, pedals, steering, timer, delta, map) into your own gameplay video: pick the second where the lap starts, check the preview, export. It needs ffmpeg installed separately; audio is copied untouched and your original video is never changed.
+
 ## Can I change how often samples are recorded?
 
 Yes. The Live Dashboard has an optional **REC RATE** dropdown (10 / 20 / 30 / 60 Hz). It only affects Record Lap / Record Race, and it never invents data between real packets; it just thins samples to the rate you pick. Laps and races recorded at different rates still compare correctly.
@@ -69,7 +81,7 @@ A "Good signature" result confirms the file matches what was built in CI. (GPG w
 
 ## Is there an Android app?
 
-Yes. `gt7telem-android.apk` on the [latest release](https://github.com/ransh2014/gt7telemtrace/releases/latest) is a standalone phone version of the Live Dashboard, Lap Analyst and Race Analyst. The phone receives your PS5's telemetry over Wi-Fi itself, so no PC is needed. It is sideloaded, not on the Play Store; see [[Install]].
+Yes. `gt7telem-android.apk` (**TRACE Lite**) on the [latest release](https://github.com/ransh2014/gt7telemtrace/releases/latest) is a standalone phone version of the Live Dashboard, Lap Analyst and Race Analyst, and since 1.6.0 it has the coaching and analysis tools too. `gt7telem-android-ai.apk` (**TRACE AI**) is the same plus the optional local AI wording. The phone receives your PS5's telemetry over Wi-Fi itself, so no PC is needed. It is sideloaded, not on the Play Store; see [[Install]].
 
 ## Is there a native macOS app?
 
